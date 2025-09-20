@@ -5,20 +5,19 @@ import { PokemonsList } from "./pokemonsList";
 import { PokemonTotal } from "./pokemonTotal";
 
 export function PokemonMenu({
-	url,
 	deferred,
 }: {
-	url: string;
 	deferred: Deferred<PokemonItems>;
 }) {
-	return (
+	const apiOriginUrl = "https://pokeapi.co/api/v2/pokemon?limit=100&offset=0";
+  return (
 		<>
 			<PokemonTotal deferred={deferred} />
 			<div className="pt-4">
 				<Suspense fallback={<div>Loading...</div>}>
-					<PokemonsList url={url} deferred={deferred} />
+					<PokemonsList url={apiOriginUrl} deferred={deferred} />
 				</Suspense>
 			</div>
 		</>
-	);
+  );
 }
