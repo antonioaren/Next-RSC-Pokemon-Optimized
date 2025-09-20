@@ -1,4 +1,4 @@
-interface PokemonResponse {
+type PokemonResponse = {
 	count: number;
 	next: string;
 	previous: string;
@@ -6,6 +6,8 @@ interface PokemonResponse {
 		name: string;
 		url: string;
 	}[];
-}
+};
 
-export type { PokemonResponse };
+type PokemonItems = PokemonResponse["results"];
+
+export type { PokemonResponse, PokemonItems };

@@ -9,7 +9,7 @@ export interface Deferred<T> {
 }
 
 export function createDeferred<T>(): Deferred<T> {
-  let queue: DeferredChunk<T>[] = [];
+  const queue: DeferredChunk<T>[] = [];
   let pendingResolver: ((chunk: DeferredChunk<T>) => void) | null = null;
   let isCompleted = false;
 
